@@ -6,13 +6,13 @@
 
 body {
   font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.4;
+  line-height: 1.5;
   background: #f6f7fb;
   color: #222;
 }
 
 .header {
-  background: linear-gradient(90deg,#0f172a,#0b1220);
+  background: linear-gradient(90deg, #0f172a, #0b1220);
   color: #fff;
   padding: 18px 16px;
 }
@@ -30,6 +30,7 @@ body {
 
 .logo {
   font-weight: 700;
+  font-size: 20px;
   letter-spacing: 1px;
 }
 
@@ -43,35 +44,85 @@ nav a {
   color: #cfe3ff;
   text-decoration: none;
   font-size: 14px;
+  transition: 0.25s;
 }
 
-.hero {
-  padding: 28px 16px;
-  background: linear-gradient(180deg, rgba(14,59,117,0.12), transparent);
+nav a:hover {
+  color: #60a5fa;
 }
 
-.hero h1 {
-  font-size: 28px;
-  margin-bottom: 8px;
+.hero-banner {
+  position: relative;
+  background:url("images/76e6c093cf5a460ea668baa610001c89.jpg") center/cover no-repeat;
+  color: #fff;
+  height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 0 0 12px 12px;
 }
 
-.hero p {
-  color: #334155;
+.hero-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 0 0 12px 12px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  padding: 20px;
+}
+
+.hero-content h1 {
+  font-size: 38px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero-content p {
+  font-size: 16px;
+  color: #dbeafe;
+  margin-bottom: 20px;
+}
+
+.hero-btn {
+  background: linear-gradient(90deg, #2563eb, #1e3a8a);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+.hero-btn:hover {
+  background: linear-gradient(90deg, #1e3a8a, #2563eb);
+  transform: scale(1.05);
 }
 
 .products {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
-  margin-top: 18px;
+  margin-top: 30px;
 }
 
 .card {
   background: #fff;
   border-radius: 8px;
   padding: 12px;
-  box-shadow: 0 1px 4px rgba(12,12,12,0.06);
+  box-shadow: 0 1px 4px rgba(12, 12, 12, 0.06);
   text-align: center;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.03);
 }
 
 .product-img {
@@ -84,8 +135,8 @@ nav a {
 }
 
 .product-title {
-  margin-top: 5px;
   font-weight: 600;
+  margin-top: 5px;
 }
 
 .product-desc {
@@ -102,67 +153,87 @@ nav a {
 }
 
 .btn {
-  background: linear-gradient(90deg,#2563eb,#1e3a8a);
+  background: linear-gradient(90deg, #2563eb, #1e3a8a);
   color: #fff;
   padding: 9px 11px;
   border-radius: 6px;
   border: none;
   cursor: pointer;
   font-size: 14px;
-  transition: all 0.2s ease;
+  transition: all 0.25s ease;
 }
 
 .btn:hover {
-  background: linear-gradient(90deg,#1e3a8a,#2563eb);
-  transform: scale(1.03);
-}
-
-.premium-btn {
-  margin-top: 12px;
-  background: linear-gradient(90deg,#22c55e,#15803d);
-}
-
-.premium-btn:hover {
-  background: linear-gradient(90deg,#15803d,#22c55e);
+  background: linear-gradient(90deg, #1e3a8a, #2563eb);
+  transform: scale(1.05);
 }
 
 .clients-section {
   background: #f0f4ff;
-  margin-top: 30px;
-  padding: 25px 15px;
+  margin-top: 40px;
+  padding: 30px 15px;
   border-radius: 8px;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .clients-section h2 {
   text-align: center;
   margin-bottom: 18px;
+  font-size: 22px;
+  color: #1e3a8a;
 }
 
 .testimonials {
   display: flex;
+  flex-direction: column;
   gap: 15px;
-  flex-wrap: wrap;
-  justify-content: center;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 8px;
+  scroll-behavior: smooth;
+}
+
+.testimonials::-webkit-scrollbar {
+  width: 6px;
+}
+
+.testimonials::-webkit-scrollbar-thumb {
+  background-color: #2563eb;
+  border-radius: 10px;
 }
 
 .client-box {
   background: #fff;
   border-radius: 8px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-  padding: 12px 15px;
-  width: 280px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  padding: 15px 18px;
   font-size: 14px;
+  transition: all 0.25s ease;
+}
+
+.client-box:hover {
+  transform: scale(1.03);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  background: #f9fbff;
+}
+
+.client-box p {
+  margin-bottom: 6px;
+  color: #333;
 }
 
 .client-box span {
   display: block;
-  margin-top: 6px;
   color: #555;
   font-style: italic;
+  font-size: 13px;
+  text-align: right;
 }
 
 .premium-section {
-  margin-top: 25px;
+  margin-top: 40px;
   background: #e0f2fe;
   border-radius: 8px;
   padding: 25px 15px;
@@ -182,7 +253,7 @@ nav a {
 .premium-list {
   list-style: none;
   padding: 0;
-  margin-bottom: 10px;
+  margin-bottom: 15px;
 }
 
 .premium-list li {
@@ -190,10 +261,20 @@ nav a {
   color: #1e3a8a;
 }
 
+.premium-btn {
+  margin-top: 12px;
+  background: linear-gradient(90deg, #22c55e, #15803d);
+}
+
+.premium-btn:hover {
+  background: linear-gradient(90deg, #15803d, #22c55e);
+  transform: scale(1.05);
+}
+
 .footer {
   background: #0f172a;
   color: #fff;
-  margin-top: 30px;
+  margin-top: 40px;
   font-size: 14px;
   padding-top: 20px;
 }
@@ -230,7 +311,7 @@ nav a {
 }
 
 .subscribe-bar button {
-  background: linear-gradient(90deg,#2563eb,#1e3a8a);
+  background: linear-gradient(90deg, #2563eb, #1e3a8a);
   border: none;
   color: #fff;
   padding: 8px 15px;
@@ -240,7 +321,7 @@ nav a {
 }
 
 .subscribe-bar button:hover {
-  background: linear-gradient(90deg,#1e3a8a,#2563eb);
+  background: linear-gradient(90deg, #1e3a8a, #2563eb);
 }
 
 .footer-main {
@@ -254,10 +335,13 @@ nav a {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .footer-top h2 {
-  font-size: 22px;
+  font-size: 18px;
+  color: #cbd5e1;
 }
 
 .social-icons a {
@@ -298,7 +382,29 @@ nav a {
   text-decoration: underline;
 }
 
+@media (max-width: 900px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 700px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content h1 {
+    font-size: 28px;
+  }
+
+  .hero-content p {
+    font-size: 14px;
+  }
+
+  .hero-banner {
+    height: 55vh;
+  }
+
   .footer-links {
     grid-template-columns: 2fr 2fr;
     text-align: center;
@@ -306,7 +412,7 @@ nav a {
 
   .footer-top {
     flex-direction: column;
-    gap: 12px;
+    text-align: center;
   }
 
   .subscribe-bar {
@@ -317,8 +423,4 @@ nav a {
   .subscribe-bar input {
     width: 100%;
   }
-}
-
-.unused-style {
-  border: 1px solid #ccc;
 }
